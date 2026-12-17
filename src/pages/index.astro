@@ -7,7 +7,7 @@ import "../styles/global.css";
 import "../styles/homepage.css";
 import DiscordStatus from "../components/discordStatus.jsx";
 import DiscordCurrentActivities from "../components/discordCurrentActivities";
-import LastFmNowPlaying from "../components/LastFmNowPlaying.jsx";
+import SpotifyNowPlaying from "../components/SpotifyNowPlaying.jsx";
 import { Font } from "astro:assets";
 import { library, icon } from "@fortawesome/fontawesome-svg-core";
 import { faGithub, faGitlab } from "@fortawesome/free-brands-svg-icons";
@@ -78,10 +78,7 @@ const envelope = icon({ prefix: "fas", iconName: "envelope" });
           </a>
         </div>
       </div>
-      <div class="now-playing-box" hidden> <!-- Hidden b/c lastfm paywalled their api without emailing me and i dont wanna fix it immediately -->
-        <span class="section-divider"></span>
-        <LastFmNowPlaying client:load />
-      </div>
+      <SpotifyNowPlaying client:load />
     </main>
     <!-- 
     <main class="homepage">

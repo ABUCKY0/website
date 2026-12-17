@@ -9,11 +9,11 @@ export default function DiscordCurrentActivitiesFooter() {
 
     const loadTrack = async () => {
       try {
-        const response = await fetch(`/api/lastfm?t=${Date.now()}`, {
+        const response = await fetch("/api/spotify", {
           cache: "no-store",
         });
         if (!response.ok) {
-          throw new Error(`Last.fm request failed with status ${response.status}`);
+          throw new Error(`Spotify request failed with status ${response.status}`);
         }
 
         const nextTrack = await response.json();
@@ -21,7 +21,8 @@ export default function DiscordCurrentActivitiesFooter() {
           setTrack(nextTrack.track || null);
         }
       } catch (error) {
-        console.error("Unable to load Last.fm track:", error);
+        console.error("Unable to load Spotify track:", error);
+        if (!cancelled) setTrack(null);
       }
     };
 

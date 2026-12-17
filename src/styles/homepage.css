@@ -211,18 +211,18 @@ body {
 }
 
 @media (min-width: 1101px) {
-  .main-content:not(:has(> .now-playing-box:not([hidden]))) {
+  .main-content:not(:has(.now-playing-box:not([hidden]))) {
     grid-template-columns: minmax(0, 42rem);
     justify-content: center;
     text-align: center;
   }
 
-  .main-content:not(:has(> .now-playing-box:not([hidden]))) .body-paragraph {
+  .main-content:not(:has(.now-playing-box:not([hidden]))) .body-paragraph {
     margin-inline: auto;
     text-align: center;
   }
 
-  .main-content:not(:has(> .now-playing-box:not([hidden]))) .brief-links {
+  .main-content:not(:has(.now-playing-box:not([hidden]))) .brief-links {
     justify-content: center;
   }
 }

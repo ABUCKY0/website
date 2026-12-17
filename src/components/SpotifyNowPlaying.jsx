@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function LastFmNowPlaying() {
+export default function SpotifyNowPlaying() {
   const [track, setTrack] = useState(null);
 
   useEffect(() => {
@@ -8,10 +8,10 @@ export default function LastFmNowPlaying() {
 
     const loadTrack = async () => {
       try {
-        const response = await fetch("/api/lastfm");
+        const response = await fetch("/api/spotify", { cache: "no-store" });
 
         if (!response.ok) {
-          throw new Error(`Last.fm request failed with status ${response.status}`);
+          throw new Error(`Spotify request failed with status ${response.status}`);
         }
 
         const data = await response.json();
@@ -19,7 +19,8 @@ export default function LastFmNowPlaying() {
           setTrack(data.track || null);
         }
       } catch (error) {
-        console.error("Unable to load Last.fm track:", error);
+        console.error("Unable to load Spotify track:", error);
+        if (!cancelled) setTrack(null);
       }
     };
 
@@ -33,20 +34,14 @@ export default function LastFmNowPlaying() {
   }, []);
 
   if (!track) {
-    return (
-      <>
-        <p className="now-playing-label">LAST PLAYED</p>
-        <div className="now-playing-content">
-          <p className="now-playing-empty">No recent track</p>
-        </div>
-      </>
-    );
+    return null;
   }
 
   return (
-    <>
+    <div className="now-playing-box">
+      <span className="section-divider"></span>
       <p className="now-playing-label">
-        {track.nowPlaying ? "CURRENTLY LISTENING TO" : "LAST LISTENED TO"}
+        CURRENTLY LISTENING ON SPOTIFY
       </p>
       <div className="now-playing-content">
         <div className="now-playing-track">
@@ -58,12 +53,14 @@ export default function LastFmNowPlaying() {
             />
           )}
           <div className="now-playing-details">
-            <strong className="now-playing-title">{track.name}</strong>
+            <strong className="now-playing-title">
+              {track.name}
+            </strong>
             <span className="now-playing-artist">{track.artist}</span>
             <span className="now-playing-album">{track.album}</span>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
