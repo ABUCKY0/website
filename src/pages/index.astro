@@ -78,7 +78,7 @@ const envelope = icon({ prefix: "fas", iconName: "envelope" });
           </a>
         </div>
       </div>
-      <div class="now-playing-box">
+      <div class="now-playing-box" hidden> <!-- Hidden b/c lastfm paywalled their api without emailing me and i dont wanna fix it immediately -->
         <span class="section-divider"></span>
         <LastFmNowPlaying client:load />
       </div>

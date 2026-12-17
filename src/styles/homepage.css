@@ -210,6 +210,23 @@ body {
   }
 }
 
+@media (min-width: 1101px) {
+  .main-content:not(:has(> .now-playing-box:not([hidden]))) {
+    grid-template-columns: minmax(0, 42rem);
+    justify-content: center;
+    text-align: center;
+  }
+
+  .main-content:not(:has(> .now-playing-box:not([hidden]))) .body-paragraph {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .main-content:not(:has(> .now-playing-box:not([hidden]))) .brief-links {
+    justify-content: center;
+  }
+}
+
 @media (min-width: 701px) and (max-width: 1100px) {
   .main-content {
     width: min(100% - 4rem, 42rem);
